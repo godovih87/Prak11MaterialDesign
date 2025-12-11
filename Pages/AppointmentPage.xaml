@@ -1,0 +1,115 @@
+﻿<Page x:Class="WpfApp1.Pages.AppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:converters="clr-namespace:WpfApp1.Converters"
+      xmlns:validators="clr-namespace:WpfApp1.ValidationRules"
+      Title="Приём пациента"
+      Style="{StaticResource MaterialDesignPageStyle}">
+    <Page.Resources>
+        <converters:PhoneNumberConverterI x:Key="PhoneNumberConverter"/>
+    </Page.Resources>
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="500"/>
+        </Grid.ColumnDefinitions>
+
+
+        <materialDesign:Card Grid.Column="0" Style="{StaticResource MaterialDesignCard}">
+            <StackPanel>
+                <TextBlock Text="{Binding CurrentPatient.LastName}" 
+               Style="{StaticResource MaterialDesignHeaderText}"/>
+                <TextBlock Text="{Binding CurrentPatient.Name}" 
+               Style="{StaticResource MaterialDesignPrimaryText}"/>
+                <TextBlock Text="{Binding CurrentPatient.PhoneNumber, Converter={StaticResource PhoneNumberConverter}}" 
+               Style="{StaticResource MaterialDesignSecondaryText}"/>
+                <TextBlock Text="{Binding CurrentPatient.DaysSinceLastAppointment}" 
+               Style="{StaticResource MaterialDesignSecondaryText}"/>
+                <TextBlock Text="{Binding CurrentPatient.AgeStatus}" 
+               Style="{StaticResource MaterialDesignSecondaryText}"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+
+        <materialDesign:Card Grid.Column="3" Style="{StaticResource MaterialDesignCard}">
+            <StackPanel>
+                <TextBlock Text="История приёмов" 
+                           Style="{StaticResource MaterialDesignHeaderText}"/>
+
+                <ListView ItemsSource="{Binding CurrentPatient.AppointmentStories}" 
+                          Style="{StaticResource MaterialDesignListView}"
+                          Height="200">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <materialDesign:Card Margin="0,4" Padding="8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Date}" 
+                                               Style="{StaticResource MaterialDesignPrimaryText}"
+                                               FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding DoctorFullName}" 
+                                               Style="{StaticResource MaterialDesignSecondaryText}"/>
+                                    <TextBlock Text="{Binding Diagnosis}" 
+                                               Style="{StaticResource MaterialDesignSecondaryText}"/>
+                                    <TextBlock Text="{Binding Recomendations}" 
+                                               Style="{StaticResource MaterialDesignSecondaryText}"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <TextBlock Text="Диагноз:" 
+                           Style="{StaticResource MaterialDesignPrimaryText}"
+                           Margin="0,16,0,0"/>
+                <TextBox x:Name="DiagnosisBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Введите диагноз">
+                    <TextBox.Text>
+                        <Binding Path="newest.Diagnosis" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+
+                <TextBlock Text="Рекомендации:" 
+                           Style="{StaticResource MaterialDesignPrimaryText}"
+                           Margin="0,16,0,0"/>
+                <TextBox x:Name="RecomendBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Введите рекомендации"
+                         Height="60"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True">
+                    <TextBox.Text>
+                        <Binding Path="newest.Recomendations" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                    <Button Style="{StaticResource MaterialPrimaryButton}" 
+                            Content="Сохранить приём" 
+                            Click="SaveAppointment_Click"/>
+                    <Button Style="{StaticResource MaterialAccentButton}" 
+                            Content="Изменить информацию" 
+                            Click="Edit_Click"/>
+                    <Button Style="{StaticResource MaterialDangerButton}" 
+                            Content="Назад" 
+                            Click="Back_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Page>

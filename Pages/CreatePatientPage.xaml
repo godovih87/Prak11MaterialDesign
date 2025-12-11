@@ -1,0 +1,96 @@
+﻿<Page x:Class="WpfApp1.Pages.CreatePatientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:validators="clr-namespace:WpfApp1.ValidationRules"
+      Title="Создать пациента"
+      Style="{StaticResource MaterialDesignPageStyle}">
+
+    <Grid>
+        <materialDesign:Card Style="{StaticResource MaterialDesignCard}" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Регистрация пациента" 
+                           Style="{StaticResource MaterialDesignHeaderText}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBox x:Name="LastNameBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Фамилия">
+                    <TextBox.Text>
+                        <Binding Path="LastName" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                                <validators:LettersOnlyRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+                <TextBox x:Name="NameBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Имя">
+                    <TextBox.Text>
+                        <Binding Path="Name" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                                <validators:LettersOnlyRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+                <TextBox x:Name="MiddleNameBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Отчество">
+                    <TextBox.Text>
+                        <Binding Path="MiddleName" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                                <validators:LettersOnlyRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+                <TextBox x:Name="BirthdayBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Дата рождения (дд.мм.гггг)">
+                    <TextBox.Text>
+                        <Binding Path="Birthday" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                                <validators:DateValidationRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+                <TextBox x:Name="PhoneBox" 
+                         Style="{StaticResource MaterialDesignTextBox}"
+                         Tag="Телефон">
+                    <TextBox.Text>
+                        <Binding Path="PhoneNumber" Mode="OneWayToSource">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                                <validators:PhoneNumberRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                    <Button Style="{StaticResource MaterialPrimaryButton}" 
+                            Content="Создать" 
+                            Click="Create_Click"/>
+                    <Button Style="{StaticResource MaterialDangerButton}" 
+                            Content="Назад" 
+                            Click="Back_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Page>
